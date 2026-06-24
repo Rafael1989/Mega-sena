@@ -1,0 +1,23 @@
+<header class="navbar" *ngIf="authService.isLoggedIn">
+  <div class="navbar-inner">
+    <div class="brand">
+      <span class="brand-icon">🍀</span>
+      <span class="brand-name">Mega Sena</span>
+    </div>
+
+    <div class="user-area">
+      <img
+        *ngIf="authService.userAvatar"
+        [src]="authService.userAvatar"
+        [alt]="authService.userName"
+        class="avatar"
+        referrerpolicy="no-referrer"
+      />
+      <span class="user-name">{{ authService.userName }}</span>
+      <button type="button" class="logout-btn" (click)="logout()">Sair</button>
+    </div>
+  </div>
+</header>
+
+<router-outlet />
+

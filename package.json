@@ -1,0 +1,16 @@
+{
+  "name": "mega-sena",
+  "version": "1.0.0",
+  "description": "Aplicacao full stack para uma loteria customizada: o usuario seleciona 15 numeros entre 1 e 60, o backend sorteia 6 numeros unicos e confere os acertos.",
+  "main": "auto-jogar.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "playwright": "^1.61.1"
+  }
+}

@@ -1,0 +1,29 @@
+.idea/
+.vscode/
+.tools/
+.m2/
+
+# Java / Maven
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+backend/api.log
+
+# Angular / Node
+.pnpm-store/
+frontend/.angular/
+frontend/dist/
+frontend/node_modules/
+frontend/ng-serve.log
+frontend/npm-debug.log*
+frontend/yarn-error.log*
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Segredos / Ambiente
+*.env
+.env.local
+application-prod.properties
+application-local.properties
+

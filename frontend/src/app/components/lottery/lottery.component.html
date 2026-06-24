@@ -1,0 +1,72 @@
+<div class="page">
+  <section class="panel">
+    <div class="panel-header">
+      <div>
+        <p class="eyebrow">Mega Sena simplificada</p>
+        <h1>Escolha {{ MAX_SELECTION }} números</h1>
+      </div>
+
+      <div class="counter" [class.counter--complete]="isSelectionComplete()">
+        {{ selectedCount() }}/{{ MAX_SELECTION }}
+      </div>
+    </div>
+
+    <div class="selector-wrapper">
+      <app-number-selector
+        [maxSelection]="MAX_SELECTION"
+        [selectedNumbers]="selectedNumbers()"
+        [disabled]="isSubmitting()"
+        (selectionChange)="onSelectionChange($event)"
+      />
+    </div>
+
+    <div class="panel-footer">
+      <p
+        class="status-message"
+        [class.status-message--ready]="isSelectionComplete()"
+        role="status"
+      >
+        {{ selectionMessage() }}
+      </p>
+
+      <div class="actions">
+        <button
+          type="button"
+          class="btn btn--ghost"
+          [disabled]="isSubmitting() || selectedCount() === 0"
+          (click)="clearSelection()"
+        >
+          Limpar
+        </button>
+
+        <button
+          type="button"
+          class="btn btn--secondary"
+          [disabled]="isSubmitting()"
+          (click)="selectRandom()"
+        >
+          Sortear
+        </button>
+
+        <button
+          type="button"
+          class="btn btn--primary"
+          [disabled]="!isSelectionComplete() || isSubmitting()"
+          (click)="submitBet()"
+        >
+          <span *ngIf="!isSubmitting()">Conferir Aposta</span>
+          <span *ngIf="isSubmitting()" class="spinner-wrapper">
+            <span class="spinner" aria-hidden="true"></span>
+            Conferindo...
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <app-bet-result *ngIf="result() as res" [result]="res" />
+
+  <p *ngIf="errorMessage()" class="error-banner" role="alert">
+    ⚠️ {{ errorMessage() }}
+  </p>
+</div>

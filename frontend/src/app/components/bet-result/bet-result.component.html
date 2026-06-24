@@ -1,0 +1,40 @@
+<div class="result-card" [class.result-card--winner]="result.premiado">
+  <div class="result-header">
+    <div>
+      <p class="eyebrow">Resultado</p>
+      <h2 class="result-title" [class.result-title--winner]="result.premiado">
+        {{ result.premiado ? '🎉 Aposta premiada!' : 'Não foi desta vez' }}
+      </h2>
+    </div>
+    <div class="hits-badge" [class.hits-badge--winner]="result.premiado">
+      {{ result.quantidadeAcertos }}/6
+    </div>
+  </div>
+
+  <p class="result-message">{{ result.mensagem }}</p>
+
+  <div class="result-groups">
+    <article class="result-group">
+      <h3>Números sorteados</h3>
+      <div class="chips">
+        <span
+          *ngFor="let number of result.numerosSorteados"
+          class="chip"
+          [class.chip--hit]="result.acertos.includes(number)"
+        >{{ number }}</span>
+      </div>
+    </article>
+
+    <article class="result-group">
+      <h3>Seus acertos</h3>
+      <div class="chips">
+        <ng-container *ngIf="result.acertos.length > 0; else noHits">
+          <span *ngFor="let number of result.acertos" class="chip chip--hit">{{ number }}</span>
+        </ng-container>
+        <ng-template #noHits>
+          <span class="empty-state">Nenhum número acertado.</span>
+        </ng-template>
+      </div>
+    </article>
+  </div>
+</div>

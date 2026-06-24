@@ -1,0 +1,13 @@
+<div class="number-grid" role="group" aria-label="Selecione os números da aposta">
+  <button
+    *ngFor="let number of numbers"
+    type="button"
+    class="number-btn"
+    [class.number-btn--selected]="isSelected(number)"
+    [disabled]="isDisabled(number)"
+    [attr.aria-pressed]="isSelected(number)"
+    (click)="toggle(number)"
+  >
+    {{ number }}
+  </button>
+</div>
